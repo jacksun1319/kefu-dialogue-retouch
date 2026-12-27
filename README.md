@@ -36,6 +36,19 @@ git clone https://github.com/jacksun1319/kefu-dialogue-retouch.git "%USERPROFILE
 
 **更新**：在技能目录里 `git pull`，重开会话；zip 用户重新下载，删旧目录、解压新包。运行时会自动提示有新版本。
 
+### 国内安装与访问
+
+直连 GitHub 慢或失败时：
+
+```bash
+# 克隆（gh-proxy 加速）
+git clone https://gh-proxy.com/https://github.com/jacksun1319/kefu-dialogue-retouch.git ~/.claude/skills/kefu-dialogue-retouch
+```
+
+- zip 下载：把 `https://gh-proxy.com/` 加在 `https://github.com/jacksun1319/kefu-dialogue-retouch/archive/refs/tags/<版本>.zip` 前面
+- 加速域名失效时换 `https://ghfast.top/` 前缀，或搜索当时可用的 gh proxy
+- 更新检查内置双源：raw.githubusercontent 不可达时自动切 jsdelivr（国内直连可达），无需任何配置
+
 ## 使用
 
 对智能体说"改一下这张飞鸽客服截图"并附上原图。流程自动走：

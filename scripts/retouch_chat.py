@@ -30,9 +30,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 # 版本兜底值；真实版本以技能根目录 VERSION 文件为单一来源（发布时只改那个文件）
 VERSION = "1.0.0"
-# 更新检查源：指向开源仓库 raw VERSION；留空则不自动检查。
-# 可用环境变量 KEFU_UPDATE_URL 临时覆盖。
-UPDATE_CHECK_URL = "https://raw.githubusercontent.com/jacksun1319/kefu-dialogue-retouch/main/VERSION"
+# 更新检查源：依次尝试，第一个成功即用——raw.githubusercontent 即时但国内常不可达，
+# jsdelivr 国内直连可达但有数小时缓存。可用环境变量 KEFU_UPDATE_URL 覆盖为单一地址。
+UPDATE_CHECK_URLS = [
+    "https://raw.githubusercontent.com/jacksun1319/kefu-dialogue-retouch/main/VERSION",
+    "https://cdn.jsdelivr.net/gh/jacksun1319/kefu-dialogue-retouch@main/VERSION",
+]
 
 FONT_CANDIDATES = [
     "/Users/sun/Library/Fonts/SourceHanSansSC-Regular.otf",
@@ -88,9 +91,9 @@ def newer_than(a, b):
 def check_update(force=False):
     """对比本地与更新源的版本。24 小时内只查一次（缓存），离线或未配置时静默跳过。"""
     out = dict(version=local_version(), update_available=False)
-    url = os.environ.get("KEFU_UPDATE_URL") or UPDATE_CHECK_URL
-    if not url:
-        out["note"] = "未配置更新源（UPDATE_CHECK_URL），跳过检查"
+    urls = [u for u in [os.environ.get("KEFU_UPDATE_URL")] + UPDATE_CHECK_URLS if u]
+    if not urls:
+        out["note"] = "未配置更新源，跳过检查"
         return out
     cache = os.path.join(os.path.expanduser("~/.cache/kefu-dialogue-retouch"), "update.json")
     if not force and os.path.isfile(cache) and time.time() - os.path.getmtime(cache) < 86400:
@@ -102,11 +105,16 @@ def check_update(force=False):
             return out
         except (OSError, ValueError):
             pass
-    try:
-        import urllib.request
-        with urllib.request.urlopen(url, timeout=2) as r:
-            latest = r.read().decode("utf-8", "ignore").strip().splitlines()[0].strip()
-    except Exception:
+    latest = None
+    for url in urls:
+        try:
+            import urllib.request
+            with urllib.request.urlopen(url, timeout=2) as r:
+                latest = r.read().decode("utf-8", "ignore").strip().splitlines()[0].strip()
+            break
+        except Exception:
+            continue
+    if latest is None:
         out["note"] = "检查更新失败（离线或源不可达）"
         return out
     out["latest_version"] = latest
