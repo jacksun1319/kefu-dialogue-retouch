@@ -30,10 +30,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 # 版本兜底值；真实版本以技能根目录 VERSION 文件为单一来源（发布时只改那个文件）
 VERSION = "1.0.0"
-# 更新检查源：指向开源仓库 raw VERSION（发布时填写，如
-# https://raw.githubusercontent.com/<user>/<repo>/main/VERSION ）；留空则不自动检查。
+# 更新检查源：指向开源仓库 raw VERSION；留空则不自动检查。
 # 可用环境变量 KEFU_UPDATE_URL 临时覆盖。
-UPDATE_CHECK_URL = ""
+UPDATE_CHECK_URL = "https://raw.githubusercontent.com/jacksun1319/kefu-dialogue-retouch/main/VERSION"
 
 FONT_CANDIDATES = [
     "/Users/sun/Library/Fonts/SourceHanSansSC-Regular.otf",
