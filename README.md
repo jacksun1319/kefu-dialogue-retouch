@@ -16,7 +16,25 @@
 
 ## 安装
 
-克隆或解压到你的智能体技能目录（Claude Code：`~/.claude/skills/`），重开会话即可。依赖 Python 3，首次运行自动创建虚拟环境并安装 Pillow、numpy。
+**Claude Code（macOS / Linux）**：
+
+```bash
+git clone https://github.com/jacksun1319/kefu-dialogue-retouch.git ~/.claude/skills/kefu-dialogue-retouch
+```
+
+**Claude Code（Windows）**：
+
+```bash
+git clone https://github.com/jacksun1319/kefu-dialogue-retouch.git "%USERPROFILE%\.claude\skills\kefu-dialogue-retouch"
+```
+
+**其他智能体**（Codex、OpenClaw 等）：克隆或解压到该智能体的技能目录（各家目录不同，参照其文档）；SKILL.md 是通用指令格式，宿主有弹窗提问工具就能走逐题弹窗，没有则文字提问。
+
+装好后**重开会话**（技能是会话启动时加载的），对智能体说"改一下这张飞鸽客服截图"并附图即可，也可用 `/kefu-dialogue-retouch` 直接调用。
+
+**依赖**：Python 3.8+。首次运行 `scripts/run.sh` 会自动创建虚拟环境并安装 Pillow、numpy（约 1 分钟）；Linux 需系统装有中文字体（思源黑体 / Noto Sans CJK 均可，或运行时 `--font` 指定）。
+
+**更新**：在技能目录里 `git pull`，重开会话；zip 用户重新下载，删旧目录、解压新包。运行时会自动提示有新版本。
 
 ## 使用
 
