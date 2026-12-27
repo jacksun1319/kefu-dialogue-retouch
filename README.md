@@ -42,4 +42,4 @@ scripts/run.sh --selftest --image 某张截图.png  # 附带一张真实截图�
 
 ## 许可证
 
-待定（发布时补充）。
+[MIT](LICENSE) —— 任何人可自由使用、修改、再分发，只需保留版权与许可声明。
